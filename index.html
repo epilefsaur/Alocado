@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minerva foods · Team Armazéns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <span class="logo-navy">minerva</span><span class="logo-red">foods</span>
+        </div>
+        <div class="sidebar-sub">Team Armazéns</div>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <!-- ============ GRUPO PAINEL ============ -->
+        <div class="nav-group">
+          <div class="nav-group-title">Painel</div>
+
+          <button class="nav-item active" data-view="saldo-alocado">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Saldo Alocado</span>
+          </button>
+
+
+          <!-- MUDANÇA AQUI: de button para 'a' -->
+          <a href="ordem.html" class="nav-item" style="text-decoration: none;">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Alocação por Ordem</span>
+          </a>
+
+      
+
+        <!-- ============ GRUPO CONFIGURAÇÕES ============ -->
+        <div class="nav-group">
+          <div class="nav-group-title">Configurações</div>
+
+          <button class="nav-item" data-view="executores">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Executores</span>
+          </button>
+
+          <button class="nav-item" data-view="importador">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Importador de Arquivos</span>
+          </button>
+        </div>
+
+      </nav>
+    </aside>
+
+    <!-- ==================== CONTEÚDO ==================== -->
+    <main class="content">
+
+
+      <!-- ==================== VIEW · SALDO ALOCADO ==================== -->
+      <section class="view" id="view-saldo-alocado">
+        <div class="view-header">
+          <div>
+            <div class="view-tag">painel</div>
+            <h1 class="view-title">Saldo Alocado</h1>
+          </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros-bar">
+          <div class="filtro-grupo">
+            <label class="filtro-label">Situação</label>
+            <select id="flt-situacao" class="filtro-select">
+              <option value="">Todas</option>
+              <option value="Alocada">Alocada</option>
+              <option value="Não Alocada">Não Alocada</option>
+            </select>
+          </div>
+
+          <div class="filtro-grupo">
+            <label class="filtro-label">Sem Venda</label>
+            <select id="flt-sem-venda" class="filtro-select">
+              <option value="">Todas</option>
+              <option value="Sim">Sim</option>
+              <option value="Não">Não</option>
+            </select>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Categoria</label>
+            <div id="flt-categoria" class="multi-select">
+              <button type="button" id="flt-categoria-btn" class="multi-select-btn">
+                <span id="flt-categoria-text">Todas</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="flt-categoria-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-botao">
+            <button id="btn-aplicar-filtros" class="btn btn-danger">Aplicar filtros</button>
+          </div>
+        </div>
+
+        <!-- Tabela drill -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="drill-wrapper">
+            <table class="drill-table" id="drill-table">
+              <thead>
+                <tr id="drill-thead-row">
+                  <!-- colunas geradas dinamicamente por js/saldo.js -->
+                </tr>
+              </thead>
+              <tbody id="drill-body">
+                <!-- populado por JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="drill-empty" class="drill-empty">Carregando...</div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW · ALOCAÇÃO POR ORDEM ==================== -->
+      <section class="view" id="view-alocacao-ordem" hidden>
+        <div class="view-header">
+          <div>
+            <div class="view-tag">painel</div>
+            <h1 class="view-title">Alocação por Ordem</h1>
+          </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros-bar">
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Status</label>
+            <div id="ordem-flt-status" class="multi-select">
+              <button type="button" id="ordem-flt-status-btn" class="multi-select-btn">
+                <span id="ordem-flt-status-text">Todos</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-status-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Local Carregamento</label>
+            <div id="ordem-flt-local" class="multi-select">
+              <button type="button" id="ordem-flt-local-btn" class="multi-select-btn">
+                <span id="ordem-flt-local-text">Todos</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-local-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Ordem</label>
+            <div id="ordem-flt-ordem" class="multi-select">
+              <button type="button" id="ordem-flt-ordem-btn" class="multi-select-btn">
+                <span id="ordem-flt-ordem-text">Todas</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-ordem-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Código Item</label>
+            <div id="ordem-flt-item" class="multi-select">
+              <button type="button" id="ordem-flt-item-btn" class="multi-select-btn">
+                <span id="ordem-flt-item-text">Todos</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-item-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-botao" style="display: flex; gap: 10px;">
+            <button id="ordem-btn-exportar" class="btn btn-ghost" style="border-color: var(--navy); color: var(--navy);">
+              Baixar Excel
+            </button>
+            <button id="ordem-btn-aplicar-filtros" class="btn btn-danger">Aplicar filtros</button>
+          </div>
+        </div>
+
+        <!-- Tabela drill -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="drill-wrapper">
+            <table class="drill-table" id="ordem-drill-table">
+              <thead>
+                <tr id="ordem-drill-thead-row"></tr>
+              </thead>
+              <tbody id="ordem-drill-body"></tbody>
+            </table>
+          </div>
+          <div id="ordem-drill-empty" class="drill-empty">Carregando...</div>
+        </div>
+      </section>
+
+
+      <!-- ==================== VIEW · EXECUTORES ==================== -->
+      <section class="view" id="view-executores" hidden>
+        <div class="view-header">
+          <div>
+            <div class="view-tag">configurações</div>
+            <h1 class="view-title">Executores</h1>
+          </div>
+        </div>
+
+        <!-- Card · Alocação -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Executar alocação</h2>
+            <span class="card-meta" id="aloc-status">aguardando</span>
+          </div>
+
+          <p class="card-desc">
+            Atribui ordens do <code>mapa</code> às caixas do <code>estoque</code>, respeitando
+            FIFO (<code>Data_Embarque</code> do mapa · <code>dta_producao</code> do estoque).
+            Roda em lotes, pode ser interrompido e retomado.
+          </p>
+
+          <div class="actions-row" style="justify-content:flex-start; gap:12px; flex-wrap:wrap;">
+            <button id="btn-alocar" class="btn btn-danger">Executar alocação</button>
+            <button id="btn-preparar" class="btn btn-ghost">Preparar / checar pendências</button>
+            <button id="btn-limpar-aloc" class="btn btn-ghost">Limpar alocação</button>
+          </div>
+
+          <div class="progress-track" style="margin-top:16px;">
+            <div class="progress-fill" id="aloc-fill" style="width:0%"></div>
+          </div>
+
+          <div class="progress-stats">
+            <div class="stat"><div class="stat-label">Rodadas</div><div class="stat-value" id="aloc-rodadas">0</div></div>
+            <div class="stat"><div class="stat-label">Inseridos</div><div class="stat-value" id="aloc-inseridos">0</div></div>
+            <div class="stat"><div class="stat-label">Rodada atual</div><div class="stat-value" id="aloc-tempo">—</div></div>
+            <div class="stat"><div class="stat-label">Total alocado</div><div class="stat-value" id="aloc-total">—</div></div>
+          </div>
+        </div>
+
+        <!-- Card · Alocação Sem Venda -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Executar alocação sem venda</h2>
+            <span class="card-meta" id="aloc-sv-status">aguardando</span>
+          </div>
+
+          <p class="card-desc">
+            Aloca as caixas do <code>estoque</code> que <strong>sobraram</strong> (não estão
+            no <code>saldo_alocado</code>) usando o balde de
+            <code>estoque_sem_venda.S_Venda_KG</code> por par (item, depósito).
+            <strong>Rode a alocação normal primeiro</strong> — esta é a última etapa.
+          </p>
+
+          <div class="actions-row" style="justify-content:flex-start; gap:12px; flex-wrap:wrap;">
+            <button id="btn-alocar-sv" class="btn btn-danger">Executar alocação sem venda</button>
+            <button id="btn-preparar-sv" class="btn btn-ghost">Preparar / checar pendências</button>
+            <button id="btn-limpar-aloc-sv" class="btn btn-ghost">Limpar alocação sem venda</button>
+          </div>
+
+          <div class="progress-track" style="margin-top:16px;">
+            <div class="progress-fill" id="aloc-sv-fill" style="width:0%"></div>
+          </div>
+
+          <div class="progress-stats">
+            <div class="stat"><div class="stat-label">Rodadas</div><div class="stat-value" id="aloc-sv-rodadas">0</div></div>
+            <div class="stat"><div class="stat-label">Inseridos</div><div class="stat-value" id="aloc-sv-inseridos">0</div></div>
+            <div class="stat"><div class="stat-label">Rodada atual</div><div class="stat-value" id="aloc-sv-tempo">—</div></div>
+            <div class="stat"><div class="stat-label">Total sem venda</div><div class="stat-value" id="aloc-sv-total">—</div></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW · IMPORTADOR ==================== -->
+      <section class="view" id="view-importador" hidden>
+        <div class="view-header">
+          <div>
+            <div class="view-tag">configurações</div>
+            <h1 class="view-title">Importador de Arquivos</h1>
+          </div>
+        </div>
+
+        <div class="layout-import">
+          <div class="col-tables">
+
+            <!-- ==================== ESTOQUE ==================== -->
+            <section class="table-card" data-table="estoque">
+              <div class="table-card-header">
+                <div>
+                  <div class="table-card-tag">tabela</div>
+                  <h2 class="table-card-title">estoque</h2>
+                </div>
+                <div class="table-card-kpis">
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Linhas</div>
+                    <div class="kpi-mini-value" id="kpi-estoque-total">—</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Última atualização</div>
+                    <div class="kpi-mini-value small" id="kpi-estoque-update">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-card-body">
+                <div class="block block-danger">
+                  <div class="block-title">
+                    <span>Zerar estoque</span>
+                    <span class="block-tag">ação destrutiva</span>
+                  </div>
+                  <button id="btn-zerar-estoque" class="btn btn-danger btn-block">Zerar estoque</button>
+                </div>
+
+                <div class="block">
+                  <div class="block-title">
+                    <span>Importar planilha</span>
+                    <span class="block-tag">xlsx · adiciona</span>
+                  </div>
+                  <div class="file-row">
+                    <label for="file-estoque" class="btn btn-danger btn-file">Selecionar planilha</label>
+                    <input id="file-estoque" type="file" accept=".xlsx,.xls" hidden />
+                    <span id="file-estoque-name" class="file-name">nenhum arquivo selecionado</span>
+                  </div>
+                  <button id="btn-importar-estoque" class="btn btn-danger btn-block" disabled>
+                    Importar para o Supabase
+                  </button>
+                </div>
+
+                <div class="block block-progress" id="progress-estoque-card" hidden>
+                  <div class="block-title">
+                    <span>Progresso</span>
+                    <span class="block-tag" id="progress-estoque-status">aguardando</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="progress-estoque-fill" style="width:0%"></div>
+                  </div>
+                  <div class="progress-stats">
+                    <div class="stat"><div class="stat-label">Inseridos</div><div class="stat-value" id="stat-estoque-ok">0</div></div>
+                    <div class="stat"><div class="stat-label">Erros</div><div class="stat-value" id="stat-estoque-err">0</div></div>
+                    <div class="stat"><div class="stat-label">Velocidade</div><div class="stat-value" id="stat-estoque-speed">0/s</div></div>
+                    <div class="stat"><div class="stat-label">ETA</div><div class="stat-value" id="stat-estoque-eta">—</div></div>
+                    <div class="stat"><div class="stat-label">Progresso</div><div class="stat-value" id="stat-estoque-pct">0%</div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ==================== MAPA ==================== -->
+            <section class="table-card" data-table="mapa">
+              <div class="table-card-header">
+                <div>
+                  <div class="table-card-tag">tabela</div>
+                  <h2 class="table-card-title">mapa</h2>
+                </div>
+                <div class="table-card-kpis">
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Linhas</div>
+                    <div class="kpi-mini-value" id="kpi-mapa-total">—</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Última atualização</div>
+                    <div class="kpi-mini-value small" id="kpi-mapa-update">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-card-body">
+                <div class="block block-danger">
+                  <div class="block-title">
+                    <span>Zerar mapa</span>
+                    <span class="block-tag">ação destrutiva</span>
+                  </div>
+                  <button id="btn-zerar-mapa" class="btn btn-danger btn-block">Zerar mapa</button>
+                </div>
+
+                <div class="block">
+                  <div class="block-title">
+                    <span>Importar planilha</span>
+                    <span class="block-tag">xls · substitui tudo</span>
+                  </div>
+                  <p class="block-hint">
+                    A tabela <code>mapa</code> é <strong>zerada automaticamente</strong> antes do upload.
+                  </p>
+                  <div class="file-row">
+                    <label for="file-mapa" class="btn btn-danger btn-file">Selecionar planilha</label>
+                    <input id="file-mapa" type="file" accept=".xls,.xlsx" hidden />
+                    <span id="file-mapa-name" class="file-name">nenhum arquivo selecionado</span>
+                  </div>
+                  <button id="btn-importar-mapa" class="btn btn-danger btn-block" disabled>
+                    Zerar e importar mapa
+                  </button>
+                </div>
+
+                <div class="block block-progress" id="progress-mapa-card" hidden>
+                  <div class="block-title">
+                    <span>Progresso</span>
+                    <span class="block-tag" id="progress-mapa-status">aguardando</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="progress-mapa-fill" style="width:0%"></div>
+                  </div>
+                  <div class="progress-stats">
+                    <div class="stat"><div class="stat-label">Inseridos</div><div class="stat-value" id="stat-mapa-ok">0</div></div>
+                    <div class="stat"><div class="stat-label">Erros</div><div class="stat-value" id="stat-mapa-err">0</div></div>
+                    <div class="stat"><div class="stat-label">Velocidade</div><div class="stat-value" id="stat-mapa-speed">0/s</div></div>
+                    <div class="stat"><div class="stat-label">ETA</div><div class="stat-value" id="stat-mapa-eta">—</div></div>
+                    <div class="stat"><div class="stat-label">Progresso</div><div class="stat-value" id="stat-mapa-pct">0%</div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ==================== COMEX ==================== -->
+            <section class="table-card" data-table="comex">
+              <div class="table-card-header">
+                <div>
+                  <div class="table-card-tag">tabela</div>
+                  <h2 class="table-card-title">comex</h2>
+                </div>
+                <div class="table-card-kpis">
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Linhas</div>
+                    <div class="kpi-mini-value" id="kpi-comex-total">—</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Última atualização</div>
+                    <div class="kpi-mini-value small" id="kpi-comex-update">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-card-body">
+                <div class="block block-danger">
+                  <div class="block-title">
+                    <span>Zerar comex</span>
+                    <span class="block-tag">ação destrutiva</span>
+                  </div>
+                  <button id="btn-zerar-comex" class="btn btn-danger btn-block">Zerar comex</button>
+                </div>
+
+                <div class="block">
+                  <div class="block-title">
+                    <span>Importar planilha</span>
+                    <span class="block-tag">xlsx · substitui tudo</span>
+                  </div>
+                  <p class="block-hint">
+                    A tabela <code>comex</code> é <strong>zerada automaticamente</strong> antes do upload.
+                  </p>
+                  <div class="file-row">
+                    <label for="file-comex" class="btn btn-danger btn-file">Selecionar planilha</label>
+                    <input id="file-comex" type="file" accept=".xlsx,.xls" hidden />
+                    <span id="file-comex-name" class="file-name">nenhum arquivo selecionado</span>
+                  </div>
+                  <button id="btn-importar-comex" class="btn btn-danger btn-block" disabled>
+                    Zerar e importar comex
+                  </button>
+                </div>
+
+                <div class="block block-progress" id="progress-comex-card" hidden>
+                  <div class="block-title">
+                    <span>Progresso</span>
+                    <span class="block-tag" id="progress-comex-status">aguardando</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="progress-comex-fill" style="width:0%"></div>
+                  </div>
+                  <div class="progress-stats">
+                    <div class="stat"><div class="stat-label">Inseridos</div><div class="stat-value" id="stat-comex-ok">0</div></div>
+                    <div class="stat"><div class="stat-label">Erros</div><div class="stat-value" id="stat-comex-err">0</div></div>
+                    <div class="stat"><div class="stat-label">Velocidade</div><div class="stat-value" id="stat-comex-speed">0/s</div></div>
+                    <div class="stat"><div class="stat-label">ETA</div><div class="stat-value" id="stat-comex-eta">—</div></div>
+                    <div class="stat"><div class="stat-label">Progresso</div><div class="stat-value" id="stat-comex-pct">0%</div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ==================== ESTOQUE SEM VENDA ==================== -->
+            <section class="table-card" data-table="estoque_sem_venda">
+              <div class="table-card-header">
+                <div>
+                  <div class="table-card-tag">tabela</div>
+                  <h2 class="table-card-title">estoque sem venda</h2>
+                </div>
+                <div class="table-card-kpis">
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Linhas</div>
+                    <div class="kpi-mini-value" id="kpi-estoque_sem_venda-total">—</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="kpi-mini-label">Última atualização</div>
+                    <div class="kpi-mini-value small" id="kpi-estoque_sem_venda-update">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-card-body">
+                <div class="block block-danger">
+                  <div class="block-title">
+                    <span>Zerar estoque sem venda</span>
+                    <span class="block-tag">ação destrutiva</span>
+                  </div>
+                  <button id="btn-zerar-estoque_sem_venda" class="btn btn-danger btn-block">Zerar estoque sem venda</button>
+                </div>
+
+                <div class="block">
+                  <div class="block-title">
+                    <span>Importar planilha</span>
+                    <span class="block-tag">xls · adiciona</span>
+                  </div>
+                  <div class="file-row">
+                    <label for="file-estoque_sem_venda" class="btn btn-danger btn-file">Selecionar planilha</label>
+                    <input id="file-estoque_sem_venda" type="file" accept=".xls,.xlsx" hidden />
+                    <span id="file-estoque_sem_venda-name" class="file-name">nenhum arquivo selecionado</span>
+                  </div>
+                  <button id="btn-importar-estoque_sem_venda" class="btn btn-danger btn-block" disabled>
+                    Importar para o Supabase
+                  </button>
+                </div>
+
+                <div class="block block-progress" id="progress-estoque_sem_venda-card" hidden>
+                  <div class="block-title">
+                    <span>Progresso</span>
+                    <span class="block-tag" id="progress-estoque_sem_venda-status">aguardando</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="progress-estoque_sem_venda-fill" style="width:0%"></div>
+                  </div>
+                  <div class="progress-stats">
+                    <div class="stat"><div class="stat-label">Inseridos</div><div class="stat-value" id="stat-estoque_sem_venda-ok">0</div></div>
+                    <div class="stat"><div class="stat-label">Erros</div><div class="stat-value" id="stat-estoque_sem_venda-err">0</div></div>
+                    <div class="stat"><div class="stat-label">Velocidade</div><div class="stat-value" id="stat-estoque_sem_venda-speed">0/s</div></div>
+                    <div class="stat"><div class="stat-label">ETA</div><div class="stat-value" id="stat-estoque_sem_venda-eta">—</div></div>
+                    <div class="stat"><div class="stat-label">Progresso</div><div class="stat-value" id="stat-estoque_sem_venda-pct">0%</div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Coluna direita: log -->
+          <aside class="col-log">
+            <div class="table-card log-card">
+              <div class="table-card-header">
+                <div>
+                  <div class="table-card-tag">histórico</div>
+                  <h2 class="table-card-title">log</h2>
+                </div>
+              </div>
+              <div class="table-card-body">
+                <div id="log" class="log"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- JS do projeto -->
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/uploader.js"></script>
+  <script src="js/alocacao.js"></script>
+  <script src="js/alocacao_sem_venda.js"></script>
+  <script src="js/saldo.js"></script>
+  <script src="js/ordem.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

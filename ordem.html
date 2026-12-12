@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minerva foods · Alocação por Ordem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <span class="logo-navy">minerva</span><span class="logo-red">foods</span>
+        </div>
+        <div class="sidebar-sub">Team Armazéns</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-title">Painel</div>
+          
+          <!-- Link para voltar ao index.html -->
+          <a href="index.html" class="nav-item" style="text-decoration: none;">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Saldo Alocado</span>
+          </a>
+
+          <!-- Item ativo desta página -->
+          <button class="nav-item active" data-view="alocacao-ordem">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Alocação por Ordem</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Configurações</div>
+          <!-- Links para o index.html (já que essas telas continuam lá) -->
+          <a href="index.html#executores" class="nav-item" style="text-decoration: none;">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Executores</span>
+          </a>
+          <a href="index.html#importador" class="nav-item" style="text-decoration: none;">
+            <span class="nav-dot"></span>
+            <span class="nav-label">Importador de Arquivos</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ==================== CONTEÚDO ==================== -->
+    <main class="content">
+      <section class="view" id="view-alocacao-ordem">
+        <div class="view-header">
+          <div>
+            <div class="view-tag">painel</div>
+            <h1 class="view-title">Alocação por Ordem</h1>
+          </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros-bar">
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Status</label>
+            <div id="ordem-flt-status" class="multi-select">
+              <button type="button" id="ordem-flt-status-btn" class="multi-select-btn">
+                <span id="ordem-flt-status-text">Todos</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-status-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Local Carregamento</label>
+            <div id="ordem-flt-local" class="multi-select">
+              <button type="button" id="ordem-flt-local-btn" class="multi-select-btn">
+                <span id="ordem-flt-local-text">Todos</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-local-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Ordem</label>
+            <div id="ordem-flt-ordem" class="multi-select">
+              <button type="button" id="ordem-flt-ordem-btn" class="multi-select-btn">
+                <span id="ordem-flt-ordem-text">Todas</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-ordem-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-largo">
+            <label class="filtro-label">Código Item</label>
+            <div id="ordem-flt-item" class="multi-select">
+              <button type="button" id="ordem-flt-item-btn" class="multi-select-btn">
+                <span id="ordem-flt-item-text">Todos</span>
+                <span class="multi-select-caret">▾</span>
+              </button>
+              <div id="ordem-flt-item-dropdown" class="multi-select-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="filtro-grupo filtro-grupo-botao" style="display: flex; gap: 10px;">
+            <button id="ordem-btn-exportar" class="btn btn-ghost" style="border-color: var(--navy); color: var(--navy);">
+              Baixar Excel
+            </button>
+            <button id="ordem-btn-aplicar-filtros" class="btn btn-danger">Aplicar filtros</button>
+          </div>
+        </div>
+
+        <!-- Tabela drill -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="drill-wrapper">
+            <table class="drill-table" id="ordem-drill-table">
+              <thead>
+                <tr id="ordem-drill-thead-row"></tr>
+              </thead>
+              <tbody id="ordem-drill-body"></tbody>
+            </table>
+          </div>
+          <div id="ordem-drill-empty" class="drill-empty">Carregando...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- JS Específicos desta página -->
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ordem.js"></script>
+</body>
+</html>
