@@ -843,8 +843,10 @@ html, body {
   background: var(--navy);
   color: var(--white);
 }
+
+
 /* =====================================================
-   RESPONSIVIDADE MOBILE (TABELA INTELIGENTE)
+   RESPONSIVIDADE MOBILE (TABELA COM SCROLL LATERAL)
    ===================================================== */
 
 @media (max-width: 768px) {
@@ -878,44 +880,86 @@ html, body {
   .filtro-grupo-botao .btn { flex: 1; font-size: 10px; }
 
   /* =====================================================
-     TABELA ADAPTATIVA
+     TABELA MOBILE (SCROLL LATERAL E COLUNA FIXA)
      ===================================================== */
+  
+  /* O container da tabela ganha rolagem lateral */
   .drill-wrapper {
-    overflow-x: auto; /* Permite rolar se ainda sobrar alguma coisa */
+    overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    max-height: 70vh; /* Altura máxima para o cabeçalho ficar fixo */
   }
 
   .drill-table {
-    width: 100%;
-    table-layout: auto; /* Deixa a tabela se ajustar ao conteúdo */
+    width: max-content; /* Faz a tabela crescer conforme o conteúdo */
+    min-width: 100%;
+    border-collapse: separate; /* Necessário para fixar a coluna */
+    border-spacing: 0;
   }
 
+  /* Configurações gerais das células no mobile */
   .drill-table th, 
   .drill-table td {
-    padding: 10px 6px;
+    padding: 12px 8px;
     font-size: 11px;
-    white-space: normal; /* Permite quebrar linha se necessário */
-    word-break: break-word;
+    white-space: nowrap; /* Impede a quebra de linha */
   }
 
   .drill-table th {
     font-size: 9px;
+    letter-spacing: 0.5px;
   }
 
-  /* Esconde o botão de adicionar métrica no mobile para ganhar espaço */
+  /* Esconde o botão de adicionar métrica no mobile */
   .drill-table th.col-add,
   .drill-table td.col-add {
     display: none;
   }
 
-  /* Classe que o JS vai aplicar para esconder colunas vazias */
-  .mobile-hide {
-    display: none !important;
+  /* Remove os recuos (indentações) no mobile para ganhar espaço */
+  .drill-indent-1, .drill-indent-2, .drill-indent-3, 
+  .drill-indent-4, .drill-indent-5 {
+    padding-left: 0; 
   }
 
-  /* Diminui o recuo do drill down no mobile para caber mais na tela */
-  .drill-indent-2 { padding-left: 12px; }
-  .drill-indent-3 { padding-left: 24px; }
-  .drill-indent-4 { padding-left: 36px; }
-  .drill-indent-5 { padding-left: 48px; }
+  /* =====================================================
+     FIXAR A PRIMEIRA COLUNA (STATUS)
+     ===================================================== */
+  
+  /* Fixa o cabeçalho da primeira coluna */
+  .drill-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    background: #fdfcf9; /* Cor de fundo do cabeçalho */
+    z-index: 10;
+    border-right: 1px solid rgba(197, 182, 141, 0.5); /* Linha divisória */
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05); /* Sombra para dar profundidade */
+  }
+
+  /* Fixa as células da primeira coluna no corpo da tabela */
+  .drill-table tbody td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--white);
+    z-index: 9;
+    border-right: 1px solid rgba(197, 182, 141, 0.5);
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+  }
+
+  /* Ajuste para linha de subtotal não ficar com fundo branco puro */
+  .drill-table tbody tr.linha-subtotal td:first-child {
+    background: #faf7ee; /* Cor do subtotal */
+  }
+  
+  /* Ajuste para o Grand Total */
+  .drill-table tbody tr.grand-total-row td:first-child {
+    background: #f2ede0;
+  }
+
+  /* Remove a caixa que envolvem o wrapper da tabela para colar nas bordas da tela */
+  .card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
 }
