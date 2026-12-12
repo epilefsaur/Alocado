@@ -843,3 +843,113 @@ html, body {
   background: var(--navy);
   color: var(--white);
 }
+
+/* =====================================================
+   RESPONSIVIDADE MOBILE (FOCO NA PÁGINA DE ORDEM)
+   ===================================================== */
+
+@media (max-width: 768px) {
+  /* Ajuste do grid principal para 1 coluna */
+  .app {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Sidebar vira um menu superior simples */
+  .sidebar {
+    width: 100%;
+    padding: 10px 15px;
+    border-right: none;
+    border-bottom: 1px solid var(--gold);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sidebar-brand {
+    border-bottom: none;
+    padding: 0;
+    margin-bottom: 0;
+  }
+
+  .sidebar-sub {
+    display: none; /* Esconde o subtítulo para não quebrar linha */
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    padding: 0;
+    gap: 10px;
+  }
+
+  .nav-group-title {
+    display: none; /* Esconde os títulos dos grupos */
+  }
+
+  .nav-item {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  /* Oculta os itens de configuração na versão mobile para não lotar */
+  .nav-group:nth-child(2) {
+    display: none;
+  }
+
+  /* Ajustes de espaçamento da área de conteúdo */
+  .content {
+    padding: 15px 10px 40px;
+  }
+
+  .view-title {
+    font-size: 20px;
+  }
+
+  /* Barra de filtros empilhada verticalmente */
+  .filtros-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .filtro-grupo, .filtro-grupo-largo {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  /* Botões de filtro lado a lado, ocupando toda a largura */
+  .filtro-grupo-botao {
+    margin-left: 0;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .filtro-grupo-botao .btn {
+    flex: 1;
+    font-size: 10px;
+    padding: 10px 5px;
+  }
+
+  /* Tabela: permite rolagem horizontal suave no celular */
+  .drill-wrapper {
+    max-height: 60vh;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Rolagem suave no iOS */
+  }
+
+  .drill-table {
+    min-width: 800px; /* Força a tabela a manter o tamanho para não esmagar os dados */
+  }
+
+  /* Ajuste nas colunas fixas para manter o visual */
+  .drill-table th {
+    font-size: 8px;
+    padding: 10px 8px;
+  }
+  
+  .drill-table td {
+    font-size: 11px;
+    padding: 8px;
+  }
+}
