@@ -454,6 +454,9 @@
     fragment.appendChild(grandTr);
 
     tbody.replaceChildren(fragment);
+
+    ajustarColunasMobile();
+
   }
 
   // ------------------------------------------------------------------
@@ -500,6 +503,8 @@
       await renderTabelaPlana();
     } finally {
       if (wrapper) wrapper.style.opacity = "1";
+
+      justarColunasMobile();
     }
   }
 
@@ -760,6 +765,50 @@
     } finally {
       btn.innerHTML = textoOriginal;
       btn.disabled = false;
+    }
+  }
+
+    function ajustarColunasMobile() {
+    // Só executa se for mobile (largura da tela menor que 768px)
+    if (window.innerWidth > 768) return;
+
+    const table = document.getElementById("ordem-drill-table");
+    if (!table) return;
+
+    // 1. Remove a classe mobile-hide de tudo primeiro
+    table.querySelectorAll('.mobile-hide').forEach(el => el.classList.remove('mobile-hide'));
+
+    const numCols = table.querySelectorAll('thead th').length;
+    const colunasComDados = new Array(numCols).fill(false);
+
+    // 2. Varre o corpo da tabela para ver quais colunas têm dados
+    const rows = table.querySelectorAll('tbody tr');
+    
+    // Se não houver nenhuma linha (tudo fechado), não esconde nada
+    if (rows.length === 0) return;
+
+    rows.forEach(tr => {
+      Array.from(tr.children).forEach((td, index) => {
+        const text = td.innerText.trim();
+        // Se a célula tiver texto e não for só o ícone do toggle, a coluna tem dados
+        if (text !== "" && text !== "▶" && text !== "—") {
+          colunasComDados[index] = true;
+        }
+      });
+    });
+
+    // 3. Esconde as colunas que não têm NENHUM dado visível
+    for (let i = 0; i < numCols; i++) {
+      if (!colunasComDados[i]) {
+        // Esconde o cabeçalho
+        const th = table.querySelector(`thead th:nth-child(${i + 1})`);
+        if (th) th.classList.add('mobile-hide');
+
+        // Esconde as células daquela coluna em todas as linhas
+        table.querySelectorAll(`tbody td:nth-child(${i + 1})`).forEach(td => {
+          td.classList.add('mobile-hide');
+        });
+      }
     }
   }
 

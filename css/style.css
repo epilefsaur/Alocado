@@ -843,177 +843,79 @@ html, body {
   background: var(--navy);
   color: var(--white);
 }
-
 /* =====================================================
-   RESPONSIVIDADE MOBILE (FOCO NA PÁGINA DE ORDEM)
+   RESPONSIVIDADE MOBILE (TABELA INTELIGENTE)
    ===================================================== */
 
 @media (max-width: 768px) {
-  /* Ajuste do grid principal para 1 coluna */
+  /* Ajuste do grid principal */
   .app {
     display: flex;
     flex-direction: column;
   }
 
-  /* Sidebar vira um menu superior simples */
   .sidebar {
     width: 100%;
     padding: 10px 15px;
-    border-right: none;
-    border-bottom: 1px solid var(--gold);
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid var(--gold);
   }
+  .sidebar-sub { display: none; }
+  .sidebar-nav { flex-direction: row; gap: 10px; padding: 0; }
+  .nav-group-title { display: none; }
+  .nav-item { padding: 8px 12px; font-size: 11px; }
+  .nav-group:nth-child(2) { display: none; } /* Esconde configurações */
 
-  .sidebar-brand {
-    border-bottom: none;
-    padding: 0;
-    margin-bottom: 0;
-  }
-
-  .sidebar-sub {
-    display: none;
-  }
-
-  .sidebar-nav {
-    flex-direction: row;
-    padding: 0;
-    gap: 10px;
-  }
-
-  .nav-group-title {
-    display: none;
-  }
-
-  .nav-item {
-    padding: 8px 12px;
-    font-size: 11px;
-  }
-
-  .nav-group:nth-child(2) {
-    display: none;
-  }
-
-  /* Ajustes de espaçamento da área de conteúdo */
-  .content {
-    padding: 15px 10px 40px;
-  }
-
-  /* Barra de filtros empilhada verticalmente */
-  .filtros-bar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px;
-    gap: 12px;
-  }
-
-  .filtro-grupo, .filtro-grupo-largo {
-    min-width: 100%;
-    width: 100%;
-  }
-
-  /* Botões de filtro lado a lado */
-  .filtro-grupo-botao {
-    margin-left: 0;
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-  }
-
-  .filtro-grupo-botao .btn {
-    flex: 1;
-    font-size: 10px;
-    padding: 10px 5px;
-  }
+  .content { padding: 15px 10px; }
+  
+  /* Filtros empilhados */
+  .filtros-bar { flex-direction: column; align-items: stretch; padding: 12px; gap: 10px; }
+  .filtro-grupo, .filtro-grupo-largo { width: 100%; min-width: 100%; }
+  .filtro-grupo-botao { margin-left: 0; display: flex; flex-direction: row; gap: 10px; }
+  .filtro-grupo-botao .btn { flex: 1; font-size: 10px; }
 
   /* =====================================================
-     TRANSFORMAÇÃO DA TABELA EM CARDS (MOBILE)
+     TABELA ADAPTATIVA
      ===================================================== */
-  
   .drill-wrapper {
-    max-height: none; /* Permite que a página inteira role naturalmente */
-    overflow-x: hidden; /* Remove a rolagem lateral */
+    overflow-x: auto; /* Permite rolar se ainda sobrar alguma coisa */
+    -webkit-overflow-scrolling: touch;
   }
 
   .drill-table {
-    min-width: 100%;
-    display: block;
+    width: 100%;
+    table-layout: auto; /* Deixa a tabela se ajustar ao conteúdo */
   }
 
-  .drill-table thead {
-    display: none; /* Esconde o cabeçalho da tabela no mobile */
+  .drill-table th, 
+  .drill-table td {
+    padding: 10px 6px;
+    font-size: 11px;
+    white-space: normal; /* Permite quebrar linha se necessário */
+    word-break: break-word;
   }
 
-  .drill-table tbody {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 10px;
+  .drill-table th {
+    font-size: 9px;
   }
 
-  .drill-table tr {
-    display: flex;
-    flex-direction: column;
-    background: var(--white);
-    border: 1px solid rgba(197, 182, 141, 0.6);
-    border-radius: 8px;
-    padding: 12px;
-    box-shadow: 0 2px 6px rgba(45, 75, 94, 0.05);
-    position: relative;
-  }
-
-  /* Oculta células vazias no mobile */
-  .drill-table td:empty {
+  /* Esconde o botão de adicionar métrica no mobile para ganhar espaço */
+  .drill-table th.col-add,
+  .drill-table td.col-add {
     display: none;
   }
 
-  /* Estilização de cada célula como uma linha do card */
-  .drill-table td {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 0;
-    border-bottom: 1px dashed rgba(197, 182, 141, 0.3);
-    font-size: 12px;
-    text-align: right;
+  /* Classe que o JS vai aplicar para esconder colunas vazias */
+  .mobile-hide {
+    display: none !important;
   }
 
-  .drill-table td:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  /* Cria o rótulo (nome da coluna) antes do valor dinamicamente */
-  .drill-table td::before {
-    content: attr(data-label);
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: var(--gold);
-    letter-spacing: 0.5px;
-    text-align: left;
-    margin-right: 10px;
-    flex-shrink: 0;
-  }
-
-  /* Ajustes específicos para a célula que tem o botão de expandir (Status no nível 1, Local no nível 2...) */
-  .drill-table td.col-drill:first-child {
-    font-weight: 800;
-    color: var(--navy);
-    font-size: 14px;
-    justify-content: flex-start;
-    border-bottom: 1px solid rgba(197, 182, 141, 0.4);
-    padding-bottom: 10px;
-    margin-bottom: 5px;
-  }
-
-  .drill-table td.col-drill:first-child::before {
-    display: none; /* Não mostra o rótulo na primeira coluna (que é o título do card) */
-  }
-
-  /* Célula do botão "+" final (invisível, serve só para o layout do grid) */
-  .drill-table td.col-add {
-    display: none; 
-  }
+  /* Diminui o recuo do drill down no mobile para caber mais na tela */
+  .drill-indent-2 { padding-left: 12px; }
+  .drill-indent-3 { padding-left: 24px; }
+  .drill-indent-4 { padding-left: 36px; }
+  .drill-indent-5 { padding-left: 48px; }
 }
