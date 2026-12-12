@@ -270,7 +270,7 @@
     return td;
   }
 
-  function renderFolha(nivelAtual, pai, chaveAtual, valores, ehToggleLinha, expandido, ancestraisExpandidos, rastro) {
+   function renderFolha(nivelAtual, pai, chaveAtual, valores, ehToggleLinha, expandido, ancestraisExpandidos, rastro) {
     const tr = document.createElement("tr");
     tr.className = "nivel-" + nivelAtual;
     tr.dataset.nivel = String(nivelAtual);
@@ -284,13 +284,14 @@
         const v = pai[dim.key];
         const td = document.createElement("td");
         td.className = "col-drill col-drill-ancestral";
+        // ADICIONADO: data-label para o mobile
+        td.setAttribute("data-label", dim.label);
 
         const info = rastro[i - 1];
         const expandidoNesteNivel = ancestraisExpandidos.has(dim.key);
 
         if (expandidoNesteNivel && info && !info.jaMostrouToggle && v !== null && v !== undefined && v !== "") {
           info.jaMostrouToggle = true;
-
           const p = {};
           for (let j = 1; j < i; j++) {
             p[DIMENSOES[j - 1].key] = pai[DIMENSOES[j - 1].key];
@@ -307,13 +308,19 @@
         }
         tr.appendChild(td);
       } else if (i === nivelAtual) {
-        tr.appendChild(criarTdNivel(chaveAtual, {
+        // ADICIONADO: data-label para o mobile
+        const tdNivel = criarTdNivel(chaveAtual, {
           ehToggle: ehToggleLinha,
           expandido,
           ancestral: false
-        }));
+        });
+        tdNivel.setAttribute("data-label", DIMENSOES[i - 1].label);
+        tr.appendChild(tdNivel);
       } else {
-        tr.appendChild(criarTdNivel(null, { vazio: true }));
+        const tdVazia = criarTdNivel(null, { vazio: true });
+        // ADICIONADO: data-label para o mobile
+        tdVazia.setAttribute("data-label", DIMENSOES[i - 1].label);
+        tr.appendChild(tdVazia);
       }
     }
 
@@ -321,6 +328,8 @@
       const td = document.createElement("td");
       td.className = "col-num";
       td.textContent = fmtNum(valores[m.chave], m.tipo);
+      // ADICIONADO: data-label para o mobile
+      td.setAttribute("data-label", m.label); 
       tr.appendChild(td);
     }
 

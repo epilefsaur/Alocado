@@ -873,7 +873,7 @@ html, body {
   }
 
   .sidebar-sub {
-    display: none; /* Esconde o subtítulo para não quebrar linha */
+    display: none;
   }
 
   .sidebar-nav {
@@ -883,7 +883,7 @@ html, body {
   }
 
   .nav-group-title {
-    display: none; /* Esconde os títulos dos grupos */
+    display: none;
   }
 
   .nav-item {
@@ -891,7 +891,6 @@ html, body {
     font-size: 11px;
   }
 
-  /* Oculta os itens de configuração na versão mobile para não lotar */
   .nav-group:nth-child(2) {
     display: none;
   }
@@ -899,10 +898,6 @@ html, body {
   /* Ajustes de espaçamento da área de conteúdo */
   .content {
     padding: 15px 10px 40px;
-  }
-
-  .view-title {
-    font-size: 20px;
   }
 
   /* Barra de filtros empilhada verticalmente */
@@ -918,11 +913,12 @@ html, body {
     width: 100%;
   }
 
-  /* Botões de filtro lado a lado, ocupando toda a largura */
+  /* Botões de filtro lado a lado */
   .filtro-grupo-botao {
     margin-left: 0;
+    display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    gap: 10px;
   }
 
   .filtro-grupo-botao .btn {
@@ -931,25 +927,93 @@ html, body {
     padding: 10px 5px;
   }
 
-  /* Tabela: permite rolagem horizontal suave no celular */
+  /* =====================================================
+     TRANSFORMAÇÃO DA TABELA EM CARDS (MOBILE)
+     ===================================================== */
+  
   .drill-wrapper {
-    max-height: 60vh;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch; /* Rolagem suave no iOS */
+    max-height: none; /* Permite que a página inteira role naturalmente */
+    overflow-x: hidden; /* Remove a rolagem lateral */
   }
 
   .drill-table {
-    min-width: 800px; /* Força a tabela a manter o tamanho para não esmagar os dados */
+    min-width: 100%;
+    display: block;
   }
 
-  /* Ajuste nas colunas fixas para manter o visual */
-  .drill-table th {
-    font-size: 8px;
-    padding: 10px 8px;
+  .drill-table thead {
+    display: none; /* Esconde o cabeçalho da tabela no mobile */
   }
-  
+
+  .drill-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .drill-table tr {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid rgba(197, 182, 141, 0.6);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(45, 75, 94, 0.05);
+    position: relative;
+  }
+
+  /* Oculta células vazias no mobile */
+  .drill-table td:empty {
+    display: none;
+  }
+
+  /* Estilização de cada célula como uma linha do card */
   .drill-table td {
-    font-size: 11px;
-    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(197, 182, 141, 0.3);
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .drill-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Cria o rótulo (nome da coluna) antes do valor dinamicamente */
+  .drill-table td::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    text-align: left;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Ajustes específicos para a célula que tem o botão de expandir (Status no nível 1, Local no nível 2...) */
+  .drill-table td.col-drill:first-child {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 14px;
+    justify-content: flex-start;
+    border-bottom: 1px solid rgba(197, 182, 141, 0.4);
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+  }
+
+  .drill-table td.col-drill:first-child::before {
+    display: none; /* Não mostra o rótulo na primeira coluna (que é o título do card) */
+  }
+
+  /* Célula do botão "+" final (invisível, serve só para o layout do grid) */
+  .drill-table td.col-add {
+    display: none; 
   }
 }
